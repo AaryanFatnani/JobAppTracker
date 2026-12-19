@@ -139,7 +139,9 @@ h2 {
 }
 
 .application-form label,
-.filter-control {
+.filter-control,
+.search-control,
+.sort-control {
   display: grid;
   gap: 7px;
   color: var(--text-soft);
@@ -150,7 +152,9 @@ h2 {
 .application-form input,
 .application-form select,
 .application-form textarea,
-.filter-control select {
+.filter-control select,
+.search-control input,
+.sort-control select {
   width: 100%;
   min-height: 42px;
   padding: 9px 11px;
@@ -171,7 +175,9 @@ h2 {
 .application-form input:hover,
 .application-form select:hover,
 .application-form textarea:hover,
-.filter-control select:hover {
+.filter-control select:hover,
+.search-control input:hover,
+.sort-control select:hover {
   border-color: var(--border-strong);
 }
 
@@ -182,7 +188,9 @@ h2 {
 .application-form input:focus,
 .application-form select:focus,
 .application-form textarea:focus,
-.filter-control select:focus {
+.filter-control select:focus,
+.search-control input:focus,
+.sort-control select:focus {
   border-color: var(--purple);
   box-shadow: 0 0 0 3px rgb(139 124 246 / 20%);
 }
@@ -193,6 +201,8 @@ h2 {
 
 .form-actions {
   display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   justify-content: flex-end;
 }
 
@@ -227,8 +237,70 @@ button:disabled {
   filter: none;
 }
 
+.btn-secondary,
+.btn-danger {
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn-secondary:hover {
+  border-color: var(--purple);
+  background: rgb(139 124 246 / 10%);
+  color: var(--text);
+  filter: none;
+}
+
+.btn-danger {
+  border-color: rgb(230 100 120 / 30%);
+  color: #f0899a;
+}
+
+.btn-danger:hover {
+  border-color: rgb(230 100 120 / 50%);
+  background: rgb(230 100 120 / 10%);
+  color: #f4a3b0;
+  filter: none;
+}
+
 .filter-control {
   min-width: 170px;
+}
+
+.stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 20px;
+}
+
+.stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+}
+
+.stat-chip strong {
+  color: var(--text);
+  font-size: 13px;
+}
+
+.list-controls {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(160px, 0.6fr) minmax(160px, 0.6fr);
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.search-control,
+.sort-control {
+  min-width: 0;
 }
 
 .application-list {
@@ -251,6 +323,36 @@ button:disabled {
 
 .application-card-heading {
   align-items: flex-start;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.card-status-select {
+  min-height: 34px;
+  max-width: 140px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  outline: none;
+  background: #14151c;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.card-status-select:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px rgb(139 124 246 / 20%);
+}
+
+.card-status-select:disabled {
+  cursor: wait;
+  opacity: 0.6;
 }
 
 .application-card h3 {
@@ -369,5 +471,24 @@ button:disabled {
   .list-heading {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .list-controls {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .filter-control,
+  .search-control,
+  .sort-control {
+    width: 100%;
+  }
+
+  .application-card-heading {
+    flex-direction: column;
+  }
+
+  .card-actions {
+    justify-content: flex-start;
   }
 }
